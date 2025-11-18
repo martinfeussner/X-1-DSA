@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include "parameters.h"
 #include "common_functions.h"
+#include "keccak.h"
 
 /** Checks if vector a is in canonical form, i.e., its first nonzero element equals 1. */
 bool is_canonical_form(unsigned char* a)
@@ -122,7 +123,7 @@ int sig_ver(unsigned char *m, unsigned long long *mlen, const unsigned char *sm,
 	
 	if(system_consistent)
 	{
-		if(canonical_form(v))
+		if(is_canonical_form(v))
 		{
 			if(which_is_smaller(u, v)==0)
 			{
